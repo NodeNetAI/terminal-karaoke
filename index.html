@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎵 Karaoke Python Playground</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>🎵 Karaoke Python Playground</h1>
+            <p class="subtitle">Time, color, and animate your lyrics interactively with Python running in your browser.</p>
+        </header>
+
+        <main>
+            <section id="lyrics-section">
+                <h2>📝 Upload or Paste Lyrics</h2>
+                <textarea id="lyrics-input" placeholder="Paste your lyrics here... Each line will be animated."></textarea>
+                <div class="controls">
+                    <button id="split-btn" class="btn primary">✂️ Split Lyrics</button>
+                    <button id="load-sample" class="btn secondary">📄 Load Sample</button>
+                </div>
+            </section>
+
+            <section id="colors-section" style="display: none;">
+                <h2>🎨 Line Colors</h2>
+                <div id="color-pickers"></div>
+                <div class="color-controls">
+                    <button id="randomize-btn" class="btn secondary">🔀 Randomize Colors</button>
+                    <button id="reset-colors-btn" class="btn secondary">🔄 Reset to Default</button>
+                </div>
+            </section>
+
+            <section id="timing-section" style="display: none;">
+                <h2>⏱️ Record Timing</h2>
+                <p>Click "Next Line" as you listen to your music to record the timing between lines.</p>
+                <div class="timing-controls">
+                    <button id="start-timing-btn" class="btn primary">▶️ Start Timing</button>
+                    <button id="next-line-btn" class="btn secondary" disabled>⏭️ Next Line</button>
+                    <button id="reset-timing-btn" class="btn secondary">🔄 Reset</button>
+                </div>
+                <div id="timing-status">
+                    <p>Ready to start timing...</p>
+                </div>
+            </section>
+
+            <section id="preview-section" style="display: none;">
+                <h2>🖥️ Preview Terminal</h2>
+                <p>See how your karaoke will look when the Python script runs:</p>
+                <div class="preview-controls">
+                    <button id="preview-btn" class="btn primary">🎬 Preview Animation</button>
+                    <button id="download-btn" class="btn success">💾 Download Python File</button>
+                </div>
+                <div id="terminal-container">
+                    <pre id="terminal-output"></pre>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ using Pyodide - Python in your browser</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
